@@ -1,0 +1,9 @@
+"exclude": [
+  "node_modules",
+  "dist",
+  "packages",
+  "src/app.tsx",
+  "src/components//*",
+  "src/pages//*",
+  "src/_ui_disabled"
+]

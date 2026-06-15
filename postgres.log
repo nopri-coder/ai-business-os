@@ -1,0 +1,111 @@
+2026-06-06 02:33:43.257 WIB [15696] LOG:  starting PostgreSQL 18.2 on aarch64-unknown-linux-android, compiled by Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349), 64-bit
+2026-06-06 02:33:43.258 WIB [15696] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-06-06 02:33:43.260 WIB [15696] LOG:  listening on Unix socket "/data/data/com.termux/files/usr/tmp/.s.PGSQL.5432"
+2026-06-06 02:33:43.412 WIB [15709] LOG:  database system was shut down at 2026-06-06 02:33:18 WIB
+2026-06-06 02:33:43.425 WIB [15696] LOG:  database system is ready to accept connections
+2026-06-06 02:33:58.889 WIB [15790] FATAL:  database "u0_a398" does not exist
+2026-06-06 02:38:43.500 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 02:38:46.589 WIB [15707] LOG:  checkpoint complete: wrote 30 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.023 s, sync=0.036 s, total=3.090 s; sync files=31, longest=0.014 s, average=0.002 s; distance=144 kB, estimate=144 kB; lsn=0/23323B8, redo lsn=0/2332328
+2026-06-06 02:58:43.941 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 02:58:44.287 WIB [15707] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.304 s, sync=0.017 s, total=0.346 s; sync files=3, longest=0.015 s, average=0.006 s; distance=0 kB, estimate=129 kB; lsn=0/2332650, redo lsn=0/23325F8
+2026-06-06 02:59:45.362 WIB [23902] ERROR:  relation "customers" already exists
+2026-06-06 02:59:45.362 WIB [23902] STATEMENT:  CREATE TABLE customers (
+	    id UUID PRIMARY KEY,
+	    business_id UUID NOT NULL,
+	    phone VARCHAR(30) NOT NULL,
+	    name VARCHAR(255),
+	    created_at TIMESTAMP DEFAULT NOW()
+	);
+2026-06-06 03:03:43.306 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 03:03:47.800 WIB [15707] LOG:  checkpoint complete: wrote 42 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.424 s, sync=0.034 s, total=4.495 s; sync files=37, longest=0.011 s, average=0.001 s; distance=231 kB, estimate=231 kB; lsn=0/236C2D8, redo lsn=0/236C248
+2026-06-06 03:08:43.861 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 03:08:44.135 WIB [15707] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.206 s, sync=0.014 s, total=0.275 s; sync files=3, longest=0.012 s, average=0.005 s; distance=0 kB, estimate=208 kB; lsn=0/236C608, redo lsn=0/236C5B0
+2026-06-06 03:15:00.176 WIB [28946] ERROR:  null value in column "id" of relation "customers" violates not-null constraint
+2026-06-06 03:15:00.176 WIB [28946] DETAIL:  Failing row contains (null, b781d116-ddf0-4d1f-81cf-3d220d97dfe8, null, 628123456789, 2026-06-06 03:15:00.174751).
+2026-06-06 03:15:00.176 WIB [28946] STATEMENT:  
+	  INSERT INTO customers
+	  (
+	    business_id,
+	    phone
+	  )
+	  VALUES
+	  (
+	    $1,
+	    $2
+	  )
+	  RETURNING *
+	  
+2026-06-06 03:16:30.412 WIB [29401] ERROR:  null value in column "id" of relation "customers" violates not-null constraint
+2026-06-06 03:16:30.412 WIB [29401] DETAIL:  Failing row contains (null, b781d116-ddf0-4d1f-81cf-3d220d97dfe8, null, 628123456789, 2026-06-06 03:16:30.411691).
+2026-06-06 03:16:30.412 WIB [29401] STATEMENT:  
+	  INSERT INTO customers
+	  (
+	    business_id,
+	    phone
+	  )
+	  VALUES
+	  (
+	    $1,
+	    $2
+	  )
+	  RETURNING *
+	  
+2026-06-06 03:18:43.327 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 03:18:43.585 WIB [15707] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.215 s, sync=0.011 s, total=0.259 s; sync files=3, longest=0.010 s, average=0.004 s; distance=1 kB, estimate=187 kB; lsn=0/236CB08, redo lsn=0/236CAB0
+2026-06-06 03:21:07.023 WIB [30771] ERROR:  null value in column "name" of relation "customers" violates not-null constraint
+2026-06-06 03:21:07.023 WIB [30771] DETAIL:  Failing row contains (51f11d46-dea0-4b00-acf9-d7067431fefa, b781d116-ddf0-4d1f-81cf-3d220d97dfe8, null, 628123456789, 2026-06-06 03:21:07.023391).
+2026-06-06 03:21:07.023 WIB [30771] STATEMENT:  
+	  INSERT INTO customers
+	  (
+	    business_id,
+	    phone
+	  )
+	  VALUES
+	  (
+	    $1,
+	    $2
+	  )
+	  RETURNING *
+	  
+2026-06-06 03:23:28.316 WIB [31268] ERROR:  null value in column "id" of relation "conversations" violates not-null constraint
+2026-06-06 03:23:28.316 WIB [31268] DETAIL:  Failing row contains (null, b781d116-ddf0-4d1f-81cf-3d220d97dfe8, 61bb5cab-0252-4d5f-937c-b5e834eab174, customer, Saya mau beli produk, 2026-06-06 03:23:28.316016).
+2026-06-06 03:23:28.316 WIB [31268] STATEMENT:  
+	  INSERT INTO conversations
+	  (
+	    business_id,
+	    customer_id,
+	    role,
+	    message
+	  )
+	  VALUES
+	  (
+	    $1,
+	    $2,
+	    $3,
+	    $4
+	  )
+	  
+2026-06-06 03:23:43.685 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 03:23:45.351 WIB [15707] LOG:  checkpoint complete: wrote 16 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.609 s, sync=0.020 s, total=1.666 s; sync files=15, longest=0.011 s, average=0.002 s; distance=52 kB, estimate=173 kB; lsn=0/2379E38, redo lsn=0/2379DE0
+2026-06-06 03:25:13.201 WIB [31634] ERROR:  null value in column "id" of relation "conversations" violates not-null constraint
+2026-06-06 03:25:13.201 WIB [31634] DETAIL:  Failing row contains (null, b781d116-ddf0-4d1f-81cf-3d220d97dfe8, 61bb5cab-0252-4d5f-937c-b5e834eab174, customer, Saya mau beli produk, 2026-06-06 03:25:13.200805).
+2026-06-06 03:25:13.201 WIB [31634] STATEMENT:  
+	  INSERT INTO conversations
+	  (
+	    business_id,
+	    customer_id,
+	    role,
+	    message
+	  )
+	  VALUES
+	  (
+	    $1,
+	    $2,
+	    $3,
+	    $4
+	  )
+	  
+2026-06-06 03:28:43.448 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 03:28:44.506 WIB [15707] LOG:  checkpoint complete: wrote 10 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.008 s, sync=0.021 s, total=1.058 s; sync files=11, longest=0.014 s, average=0.002 s; distance=30 kB, estimate=159 kB; lsn=0/2381938, redo lsn=0/23818E0
+2026-06-06 03:33:43.567 WIB [15707] LOG:  checkpoint starting: time
+2026-06-06 03:33:44.128 WIB [15707] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.504 s, sync=0.015 s, total=0.561 s; sync files=5, longest=0.013 s, average=0.003 s; distance=2 kB, estimate=143 kB; lsn=0/2382178, redo lsn=0/2382120
