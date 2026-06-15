@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const business_controller_1 = require("../controllers/business.controller");
+const router = (0, express_1.Router)();
+const controller = new business_controller_1.BusinessController();
+router.post("/business", controller.create);
+router.get("/business", controller.findAll);
+router.get("/business/:id", controller.findById);
+exports.default = router;
